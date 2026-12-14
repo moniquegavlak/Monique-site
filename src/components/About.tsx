@@ -78,8 +78,11 @@ export default function About() {
             {t.about.stats.map((stat, idx) => (
               <div key={idx} className="flex flex-col items-center md:items-start">
                 <p className="font-serif text-5xl md:text-6xl lg:text-7xl mb-2 tracking-tighter text-text-main flex items-baseline justify-center md:justify-start">
+                  {'prefix' in stat && (stat as any).prefix && (
+                    <span className="text-terracotta text-4xl md:text-5xl lg:text-5xl mr-0.5">{(stat as any).prefix}</span>
+                  )}
                   <AnimatedCounter value={stat.value as number} />
-                  <span className="text-terracotta text-4xl md:text-5xl lg:text-5xl ml-1">{stat.symbol}</span>
+                  {stat.symbol && <span className="text-terracotta text-4xl md:text-5xl lg:text-5xl ml-1">{stat.symbol}</span>}
                 </p>
                 <p className="text-[12px] uppercase tracking-[0.2em] text-text-muted font-bold font-sans text-center md:text-left">{stat.label}</p>
               </div>
@@ -106,10 +109,10 @@ export default function About() {
               </div>
               <div>
                 <p className="font-semibold text-text-main text-[11px] uppercase tracking-widest flex items-center gap-1.5 leading-none">
-                  Inside LVMH Certificate <span className="text-terracotta animate-pulse">✦</span>
+                  {lang === 'pt' ? 'Especialização em Luxo' : lang === 'es' ? 'Especialización en Lujo' : 'Luxury Specialization'} <span className="text-terracotta animate-pulse">✦</span>
                 </p>
                 <p className="text-[10px] text-text-main font-medium opacity-90 mt-1 leading-snug">
-                  {lang === 'pt' ? 'Certificação de Mercado de Luxo' : lang === 'es' ? 'Certificación de Mercado de Lujo' : 'Luxury Market Certification'}
+                  Inside LVMH Certificate
                 </p>
               </div>
             </motion.div>

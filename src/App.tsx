@@ -7,6 +7,7 @@ import MarqueeSection from './components/MarqueeSection';
 import About from './components/About';
 import Services from './components/Services';
 import Portfolio from './components/Portfolio';
+import Testimonials from './components/Testimonials';
 import Investment from './components/Investment';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -25,6 +26,7 @@ function Home() {
       <About />
       <Services />
       <Portfolio />
+      <Testimonials />
       <Investment />
       <Contact />
     </main>

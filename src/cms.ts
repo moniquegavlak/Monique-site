@@ -281,6 +281,52 @@ export const caseStudies = [
       'https://static.wixstatic.com/media/c92460_36d965d3225c4e6fb58bde1e568ac6cb~mv2.jpg',
       'https://static.wixstatic.com/media/c92460_ab2628eeffa142e68639131613c2fbb3~mv2.jpg'
     ]
+  },
+  {
+    id: 'dolce-mallani',
+    title: 'Dolce Mallani',
+    category: 'Bridal Jewelry Brand Identity',
+    description: 'Dolce Mallani é uma marca de joalheria nupcial focada em anéis de noivado e alianças de casamento. Uma marca com estética romântica, atemporal e quiet luxury.',
+    descriptionEn: 'Dolce Mallani is a bridal jewelry brand focused on engagement rings and wedding bands. A bridal jewelry brand with a romantic, timeless, and quiet luxury aesthetic.',
+    descriptionEs: 'Dolce Mallani es una marca de joyería nupcial enfocada en anillos de compromiso y alianzas matrimoniales, con una estética romántica, atemporal y de quiet luxury.',
+    cover: 'https://static.wixstatic.com/media/c92460_267a5b3827bb4276b5fda582707122f4~mv2.png',
+    images: [
+      'https://static.wixstatic.com/media/c92460_8fa9e1f0e4ab46b997b74b6fb8788ffb~mv2.png',
+      'https://static.wixstatic.com/media/c92460_a6d126bb3ccc49c98a27b7acbb9fc8d7~mv2.png',
+      'https://static.wixstatic.com/media/c92460_4296397e63284e4599289bed2694f647~mv2.jpg',
+      'https://static.wixstatic.com/media/c92460_7795704c1ddb4fe1b657428de60cc879~mv2.png',
+      'https://static.wixstatic.com/media/c92460_79700e96ff994b5bb0f0574085b599fd~mv2.png',
+      'https://static.wixstatic.com/media/c92460_43fbd329627e4432b2320f0cdbae4cf3~mv2.png',
+      'https://static.wixstatic.com/media/c92460_267a5b3827bb4276b5fda582707122f4~mv2.png',
+      'https://static.wixstatic.com/media/c92460_d571068ef734495ead92d5e24d493ba0~mv2.png',
+      'https://static.wixstatic.com/media/c92460_d58f5d97f4284343bb96acd153ad3336~mv2.png',
+      'https://static.wixstatic.com/media/c92460_76537369d04143f9ab6aea89c98a8739~mv2.png',
+      'https://static.wixstatic.com/media/c92460_84f7ffc675cd41a8a555d8ed150c3834~mv2.png',
+      'https://static.wixstatic.com/media/c92460_922903418a4648e782eba35546884774~mv2.png',
+      'https://static.wixstatic.com/media/c92460_d14b745f15664449bf7a4114037b8da5~mv2.png',
+      'https://static.wixstatic.com/media/c92460_fe2e55834acd407b9b66752db42e5c5d~mv2.png'
+    ]
+  },
+  {
+    id: 'ocre-cafe',
+    title: 'Ocre Café',
+    category: 'Coffee Shop Brand Identity',
+    description: 'Ocre Café é uma torrefação e cafeteria artesanal construída em torno do ritual de pausas lentas e intencionais. Oferecendo um espaço físico intimista e sua própria linha de grãos especiais de origem única, a marca celebra a herança do café brasileiro.',
+    descriptionEn: 'Ocre Café is an artisan roastery and coffee shop built around the ritual of slow, intentional pauses. Offering an intimate physical space and its own line of single-origin specialty beans, the brand celebrates the heritage of Brazilian coffee.',
+    descriptionEs: 'Ocre Café es una tostaduría artesanal y cafetería construida alrededor del ritual de pausas lentas e intencionales. Ofreciendo un espacio íntimo y su propia línea de granos especiales de origen único, la marca celebra la herencia del café brasileño.',
+    cover: 'https://static.wixstatic.com/media/c92460_138dec32c7f642b8b9839094f2da16bc~mv2.png',
+    images: [
+      'https://static.wixstatic.com/media/c92460_38cd73fccc294572960a4cf31cbbcadc~mv2.png',
+      'https://static.wixstatic.com/media/c92460_28b77d37958240bcb1fa3336f4640d1~mv2.png',
+      'https://static.wixstatic.com/media/c92460_2c7eedfeb1c7498e82ea8ed674e02357~mv2.png',
+      'https://static.wixstatic.com/media/c92460_138dec32c7f642b8b9839094f2da16bc~mv2.png',
+      'https://static.wixstatic.com/media/c92460_0efaf2b578fa421fa119c05b05b85722~mv2.png',
+      'https://static.wixstatic.com/media/c92460_57c8956dd03d4ff2a6246d53faf2709b~mv2.png',
+      'https://static.wixstatic.com/media/c92460_45de28a042ee470a8a749fff9d4267a6~mv2.png',
+      'https://static.wixstatic.com/media/c92460_d345ecd5d61c4a29974bc2315f193b79~mv2.png',
+      'https://static.wixstatic.com/media/c92460_a76b4d0e8ec14a59a4a8d11d7100bbc9~mv2.png',
+      'https://static.wixstatic.com/media/c92460_406986a67d794a408b26a9cc12211e5e~mv2.png'
+    ]
   }
 ];
 
@@ -310,7 +356,7 @@ export const content = {
       stats: [
         { value: 5, label: "anos de experiência", symbol: "+" },
         { value: 100, label: "marcas transformadas", symbol: "+" },
-        { value: 100, label: "Atuação remota e global", symbol: "%" },
+        { value: 22, label: "Países", symbol: "", prefix: "+" },
       ]
     },
     specialties: {
@@ -357,6 +403,48 @@ export const content = {
       title: "Visual Curation | Navegue pelos projetos",
       viewGallery: "Galeria de Projetos"
     },
+    testimonials: {
+      label: "Chancela & Confiança",
+      title: "O que dizem os clientes",
+      subtitle: "A transformação real de marcas que buscaram autoridade e sofisticação no mercado de alto padrão.",
+      items: [
+        {
+          id: "1",
+          name: "Charlotte",
+          quote: "A Monique transformou nossa visão em uma presença magnética e imponente. O projeto de identidade visual elevou o patamar da marca no mercado de luxo."
+        },
+        {
+          id: "2",
+          name: "Julian",
+          quote: "A sensibilidade ao capturar a essência de quiet luxury e romance superou todas as expectativas. Cada detalhe transborda sofisticação e atemporalidade."
+        },
+        {
+          id: "3",
+          name: "Elena",
+          quote: "A estratégia e o posicionamento visual alinharam nossa comunicação com o público premium que sempre buscamos. O retorno em autoridade foi imediato."
+        },
+        {
+          id: "4",
+          name: "Matteo",
+          quote: "O trabalho da Monique deu alma ao nosso projeto. Conseguiu transmitir o aconchego de uma experiência artesanal com uma elegância gráfica impecável."
+        },
+        {
+          id: "5",
+          name: "Alexander",
+          quote: "Excelente visão estratégica. Traduziu com perfeição o nosso diferencial: a solidez do conhecimento combinada a uma estética moderna e exclusiva."
+        },
+        {
+          id: "6",
+          name: "Amélie",
+          quote: "Profissionalismo raro e olhar estético apurado. A direção de arte criada pela Monique reposicionou completamente a percepção de valor dos nossos serviços."
+        },
+        {
+          id: "7",
+          name: "Camila",
+          quote: "A entrega superou tudo o que imaginávamos. Uma identidade visual limpa, sofisticada e com personalidade única que encanta nossos clientes todos os dias."
+        }
+      ]
+    },
     contact: {
       label: "Let's Talk",
       title: "Vamos criar algo extraordinário?",
@@ -402,7 +490,7 @@ export const content = {
       stats: [
         { value: 5, label: "years of experience", symbol: "+" },
         { value: 100, label: "brands transformed", symbol: "+" },
-        { value: 100, label: "Remote and global", symbol: "%" },
+        { value: 22, label: "Countries", symbol: "", prefix: "+" },
       ]
     },
     specialties: {
@@ -449,6 +537,48 @@ export const content = {
       title: "Visual Curation | Browse Projects",
       viewGallery: "Project Gallery"
     },
+    testimonials: {
+      label: "Endorsements & Trust",
+      title: "Client Testimonials",
+      subtitle: "The tangible transformation of visionary brands seeking authority and prestige in the luxury market.",
+      items: [
+        {
+          id: "1",
+          name: "Charlotte",
+          quote: "Monique transformed our vision into a magnetic and commanding presence. The visual identity project elevated our brand in the luxury market."
+        },
+        {
+          id: "2",
+          name: "Julian",
+          quote: "The sensitivity in capturing the essence of quiet luxury and romance exceeded all expectations. Every detail radiates timeless sophistication."
+        },
+        {
+          id: "3",
+          name: "Elena",
+          quote: "The strategy and visual positioning aligned our communication with the premium clientele we always sought. The authority return was immediate."
+        },
+        {
+          id: "4",
+          name: "Matteo",
+          quote: "Monique's work gave soul to our project. She captured the warmth of an artisanal experience with impeccable graphic elegance."
+        },
+        {
+          id: "5",
+          name: "Alexander",
+          quote: "Outstanding strategic vision. Perfectly translated our value: the strength of expertise combined with modern, exclusive aesthetics."
+        },
+        {
+          id: "6",
+          name: "Amélie",
+          quote: "Rare professionalism and sharp aesthetic eye. The art direction created by Monique completely repositioned the perceived value of our services."
+        },
+        {
+          id: "7",
+          name: "Camila",
+          quote: "The delivery surpassed everything we envisioned. A clean, sophisticated visual identity with unique personality that delights our clients daily."
+        }
+      ]
+    },
     contact: {
       label: "Let's Talk",
       title: "Let's create something extraordinary?",
@@ -494,7 +624,7 @@ export const content = {
       stats: [
         { value: 5, label: "años de experiencia", symbol: "+" },
         { value: 100, label: "marcas transformadas", symbol: "+" },
-        { value: 100, label: "Alcance remoto y global", symbol: "%" },
+        { value: 22, label: "Países", symbol: "", prefix: "+" },
       ]
     },
     specialties: {
@@ -540,6 +670,48 @@ export const content = {
     portfolio: {
       title: "Visual Curation | Explorar proyectos",
       viewGallery: "Galería de Proyectos"
+    },
+    testimonials: {
+      label: "Aval & Confianza",
+      title: "Testimonios de Clientes",
+      subtitle: "La transformación real de marcas visionarias que buscaron autoridad y prestigio en el mercado de lujo.",
+      items: [
+        {
+          id: "1",
+          name: "Charlotte",
+          quote: "Monique transformó nuestra visión en una presencia magnética e imponente. El proyecto de identidad visual elevó el estándar de la marca en el mercado de lujo."
+        },
+        {
+          id: "2",
+          name: "Julian",
+          quote: "La sensibilidad al capturar la esencia del quiet luxury y el romance superó todas las expectativas. Cada detalle transmite sofisticación y atemporalidad."
+        },
+        {
+          id: "3",
+          name: "Elena",
+          quote: "La estrategia y el posicionamiento visual alinearon nuestra comunicación con el público premium que buscábamos. El retorno en autoridad fue inmediato."
+        },
+        {
+          id: "4",
+          name: "Matteo",
+          quote: "El trabajo de Monique le dio alma a nuestro proyecto. Logró transmitir la calidez de una experiencia artesanal con una elegancia gráfica impecable."
+        },
+        {
+          id: "5",
+          name: "Alexander",
+          quote: "Excelente visión estratégica. Tradujo a la perfección nuestro diferencial: la solidez del conocimiento combinada con una estética moderna y exclusiva."
+        },
+        {
+          id: "6",
+          name: "Amélie",
+          quote: "Profesionalismo poco común y ojo estético refinado. La dirección de arte creada por Monique reposicionó completamente la percepción de valor de nuestros servicios."
+        },
+        {
+          id: "7",
+          name: "Camila",
+          quote: "La entrega superó todo lo que imaginábamos. Una identidad visual limpia, sofisticada y con personalidad única que cautiva a nuestros clientes a diario."
+        }
+      ]
     },
     contact: {
       label: "Let's Talk",
