@@ -1,20 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../i18n';
-import { ChevronLeft, ChevronRight, Quote, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 
 export default function Testimonials() {
   const { t, lang } = useLanguage();
   const items = t.testimonials?.items || [];
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isManuallyPaused, setIsManuallyPaused] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
   const [cardOffset, setCardOffset] = useState(344);
   const cardRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const isPaused = isHovered || isManuallyPaused || selectedCardId !== null;
+  // Auto-scroll pauses only when a card is clicked to read
+  const isPaused = selectedCardId !== null;
 
   // Measure card offset (card width + gap) dynamically for responsive precision
   useEffect(() => {
@@ -32,41 +31,39 @@ export default function Testimonials() {
     return () => window.removeEventListener('resize', updateOffset);
   }, []);
 
-  // Auto-advance slowly and calmly (7.5 seconds)
+  // Auto-advance slowly and automatically (6.5s interval with fluid 1s slide)
   useEffect(() => {
     if (isPaused || items.length === 0) return;
 
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % items.length);
-    }, 7500);
+    }, 6500);
 
     return () => clearInterval(timer);
   }, [isPaused, items.length]);
 
   const handlePrev = () => {
+    setSelectedCardId(null);
     setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
   };
 
   const handleNext = () => {
+    setSelectedCardId(null);
     setCurrentIndex((prev) => (prev + 1) % items.length);
-  };
-
-  const toggleManualPause = () => {
-    setIsManuallyPaused((prev) => !prev);
-    if (selectedCardId) setSelectedCardId(null);
   };
 
   const handleCardClick = (id: string, originalIdx: number) => {
     if (selectedCardId === id) {
+      // Deselect and resume auto-rotation
       setSelectedCardId(null);
     } else {
+      // Freeze on clicked card for reading
       setSelectedCardId(id);
       setCurrentIndex(originalIdx % items.length);
     }
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setIsHovered(true);
     touchStartX.current = e.touches[0].clientX;
   };
 
@@ -89,24 +86,10 @@ export default function Testimonials() {
   // Quadruple items to allow smooth continuous browsing
   const displayItems = [...items, ...items, ...items, ...items];
 
-  const pauseLabel = lang === 'pt' 
-    ? 'Pausado para leitura' 
-    : lang === 'es' 
-    ? 'Pausado para lectura' 
-    : 'Paused for reading';
-
-  const resumeLabel = lang === 'pt' 
-    ? 'Continuar' 
-    : lang === 'es' 
-    ? 'Reanudar' 
-    : 'Play';
-
   return (
     <section 
       id="testimonials" 
       className="py-20 md:py-28 relative overflow-hidden bg-bg-body text-text-main border-b border-terracotta/10"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -138,45 +121,13 @@ export default function Testimonials() {
             </motion.h2>
           </div>
 
-          {/* Reading Controls: Pause/Play & Arrows */}
+          {/* Reading Navigation: Sleek Prev & Next Arrows */}
           <div className="flex items-center gap-3">
-            {/* Pause indicator pill */}
-            {isPaused && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/10 border border-terracotta/20 text-terracotta text-[10px] uppercase tracking-widest font-semibold transition-all">
-                <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
-                {pauseLabel}
-              </span>
-            )}
-
-            {/* Pause / Play Toggle Button */}
-            <button
-              onClick={toggleManualPause}
-              aria-label={isPaused ? resumeLabel : pauseLabel}
-              title={isPaused ? resumeLabel : pauseLabel}
-              className={`h-10 px-3.5 rounded-full border text-[11px] uppercase tracking-wider font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-sm backdrop-blur-sm ${
-                isPaused
-                  ? 'border-terracotta bg-terracotta text-white shadow-md'
-                  : 'border-terracotta/20 bg-bg-body/60 hover:bg-terracotta/10 text-text-main'
-              }`}
-            >
-              {isPaused ? (
-                <>
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span className="hidden sm:inline">{resumeLabel}</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3.5 h-3.5 fill-current" />
-                  <span className="hidden sm:inline">Pausar</span>
-                </>
-              )}
-            </button>
-
             {/* Previous */}
             <button
               onClick={handlePrev}
               aria-label="Previous testimonial"
-              className="w-10 h-10 rounded-full border border-terracotta/20 flex items-center justify-center hover:bg-terracotta hover:border-terracotta hover:text-white transition-all duration-300 group shadow-sm bg-bg-body/60 backdrop-blur-sm"
+              className="w-10 h-10 rounded-full border border-terracotta/20 flex items-center justify-center hover:bg-terracotta hover:border-terracotta hover:text-white transition-all duration-300 group shadow-sm bg-bg-body/60 backdrop-blur-sm cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
             </button>
@@ -185,7 +136,7 @@ export default function Testimonials() {
             <button
               onClick={handleNext}
               aria-label="Next testimonial"
-              className="w-10 h-10 rounded-full border border-terracotta/20 flex items-center justify-center hover:bg-terracotta hover:border-terracotta hover:text-white transition-all duration-300 group shadow-sm bg-bg-body/60 backdrop-blur-sm"
+              className="w-10 h-10 rounded-full border border-terracotta/20 flex items-center justify-center hover:bg-terracotta hover:border-terracotta hover:text-white transition-all duration-300 group shadow-sm bg-bg-body/60 backdrop-blur-sm cursor-pointer"
             >
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </button>
@@ -208,7 +159,7 @@ export default function Testimonials() {
               x: -(currentIndex * cardOffset),
             }}
             transition={{
-              duration: 1.1,
+              duration: 1.0,
               ease: [0.16, 1, 0.3, 1],
             }}
           >
@@ -225,7 +176,11 @@ export default function Testimonials() {
                       ? 'bg-bg-warm-1 border-2 border-terracotta shadow-lg ring-1 ring-terracotta/30 scale-[1.02]'
                       : 'bg-bg-warm-1/40 hover:bg-bg-warm-1/70 border border-terracotta/15 hover:border-terracotta/40 hover:shadow-md'
                   }`}
-                  title={lang === 'pt' ? 'Clique para fixar e ler' : lang === 'es' ? 'Haga clic para pausar y leer' : 'Click to freeze and read'}
+                  title={
+                    isSelected
+                      ? (lang === 'pt' ? 'Pausado para leitura. Clique para retomar o carrossel' : lang === 'es' ? 'Pausado para lectura. Haga clic para reanudar' : 'Paused for reading. Click to resume')
+                      : (lang === 'pt' ? 'Clique para fixar e ler' : lang === 'es' ? 'Haga clic para pausar y leer' : 'Click to freeze and read')
+                  }
                 >
                   <div>
                     {/* Rating / Diamond glyphs & Subtle quote mark */}
@@ -251,11 +206,19 @@ export default function Testimonials() {
                     <span className="font-serif text-base sm:text-lg font-medium text-text-main tracking-wide">
                       {item.name}
                     </span>
-                    <span 
-                      className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                        isSelected ? 'bg-terracotta scale-125' : 'bg-terracotta/40'
-                      }`} 
-                    />
+                    <div className="flex items-center gap-2">
+                      {isSelected && (
+                        <span className="text-[10px] tracking-wider uppercase text-terracotta font-medium flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+                          {lang === 'pt' ? 'Leitura' : lang === 'es' ? 'Lectura' : 'Reading'}
+                        </span>
+                      )}
+                      <span 
+                        className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                          isSelected ? 'bg-terracotta scale-125' : 'bg-terracotta/40'
+                        }`} 
+                      />
+                    </div>
                   </div>
                 </motion.div>
               );
@@ -274,7 +237,7 @@ export default function Testimonials() {
               if (selectedCardId) setSelectedCardId(null);
             }}
             aria-label={`Go to slide ${idx + 1}`}
-            className={`h-1 transition-all duration-500 rounded-full ${
+            className={`h-1 transition-all duration-500 rounded-full cursor-pointer ${
               idx === (currentIndex % items.length)
                 ? 'w-6 bg-terracotta'
                 : 'w-1.5 bg-text-muted/30 hover:bg-text-muted/60'
