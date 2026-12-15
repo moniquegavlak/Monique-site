@@ -34,21 +34,41 @@ export default function Gallery() {
   return (
     <div className="min-h-screen py-24 px-6 md:px-10 max-w-[1600px] mx-auto w-full">
       <div className="mb-16">
-        <Link to="/" className="inline-flex items-center gap-2 hover:text-terracotta transition-colors mb-8 font-medium">
-          <ChevronLeft className="w-4 h-4" />
-          {lang === 'pt' ? 'Voltar para Início' : lang === 'es' ? 'Volver al Inicio' : 'Back to Home'}
-        </Link>
-        <h1 className="text-4xl md:text-6xl font-serif mb-4 text-text-main">{t.portfolio.viewGallery}</h1>
-        <div className="w-24 h-[1px] bg-terracotta"></div>
+        <motion.div
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Link to="/" className="inline-flex items-center gap-2 hover:text-terracotta transition-colors mb-8 font-medium">
+            <ChevronLeft className="w-4 h-4" />
+            {lang === 'pt' ? 'Voltar para Início' : lang === 'es' ? 'Volver al Inicio' : 'Back to Home'}
+          </Link>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="text-4xl md:text-6xl font-serif mb-4 text-text-main"
+        >
+          {t.portfolio.viewGallery}
+        </motion.h1>
+
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="w-24 h-[1px] bg-terracotta origin-left"
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {shuffledProjects.map((item, idx) => (
           <motion.div 
             key={item.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.08, duration: 0.6 }}
+            initial={{ opacity: 0, y: 36, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 0.12 + idx * 0.08, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="group cursor-pointer relative aspect-square overflow-hidden bg-bg-warm-1 border border-terracotta/10"
             onClick={() => openProject(item)}
           >
@@ -58,9 +78,13 @@ export default function Gallery() {
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 text-white">
-              <span className="text-terracotta text-xs uppercase tracking-[0.2em] mb-2">{item.category}</span>
-              <h3 className="text-2xl font-serif">{item.title}</h3>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 text-white">
+              <div className="transform translate-y-3 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                <span className="text-white text-xs uppercase tracking-[0.2em] mb-2 block font-medium drop-shadow-sm">
+                  {item.category}
+                </span>
+                <h3 className="text-2xl font-serif text-white drop-shadow-sm">{item.title}</h3>
+              </div>
             </div>
           </motion.div>
         ))}

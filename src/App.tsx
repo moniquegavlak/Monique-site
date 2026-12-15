@@ -24,8 +24,8 @@ function Home() {
       <Hero />
       <MarqueeSection />
       <About />
-      <Services />
       <Portfolio />
+      <Services />
       <Testimonials />
       <Investment />
       <Contact />

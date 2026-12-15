@@ -65,13 +65,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/#services" className="hover:text-terracotta transition-colors">
-                  {t.nav.services}
+                <Link to="/gallery" className="hover:text-terracotta transition-colors">
+                  {t.portfolio.viewGallery}
                 </Link>
               </li>
               <li>
-                <Link to="/gallery" className="hover:text-terracotta transition-colors">
-                  {t.portfolio.viewGallery}
+                <Link to="/#services" className="hover:text-terracotta transition-colors">
+                  {t.nav.services}
                 </Link>
               </li>
               <li>
@@ -130,10 +130,6 @@ export default function Footer() {
             Visual Strategist and Premium Brand Manager | © 2026 Monique Gavlak. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            <Link to="/cookies" className="hover:text-terracotta transition-colors">
-              {lang === 'pt' ? 'Política de Cookies' : lang === 'es' ? 'Política de Cookies' : 'Cookie Policy'}
-            </Link>
-            <span>•</span>
             <Link to="/" className="hover:text-terracotta transition-colors">
               moniquegavlak.com
             </Link>

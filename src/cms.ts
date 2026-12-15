@@ -329,7 +329,7 @@ export const caseStudies = [
     cover: 'https://static.wixstatic.com/media/c92460_138dec32c7f642b8b9839094f2da16bc~mv2.png',
     images: [
       'https://static.wixstatic.com/media/c92460_38cd73fccc294572960a4cf31cbbcadc~mv2.png',
-      'https://static.wixstatic.com/media/c92460_28b77d37958240bcb1fa3336f4640d1~mv2.png',
+      'https://static.wixstatic.com/media/c92460_28b77d37958240bcb1f0a3336f4640d1~mv2.png',
       'https://static.wixstatic.com/media/c92460_2c7eedfeb1c7498e82ea8ed674e02357~mv2.png',
       'https://static.wixstatic.com/media/c92460_138dec32c7f642b8b9839094f2da16bc~mv2.png',
       'https://static.wixstatic.com/media/c92460_0efaf2b578fa421fa119c05b05b85722~mv2.png',
