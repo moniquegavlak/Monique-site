@@ -24,13 +24,13 @@
 
 :root {
   --terracotta: #A45C40;
-  --olive: #8A8B77;
+  --olive: #FFFFFF;
   --text-main: #2D2522;
-  --text-muted: #8A8B77;
-  --bg-body: #F3EBDD;
-  --bg-warm-1: #D6D2C4;
-  --bg-warm-2: #FAF7F5;
-  --bg-warm-3: #EFE8E2;
+  --text-muted: #6E635E;
+  --bg-body: #FAF6F3;
+  --bg-warm-1: #FFFFFF;
+  --bg-warm-2: #FFFFFF;
+  --bg-warm-3: #F2EBE6;
 }
 
 .dark {

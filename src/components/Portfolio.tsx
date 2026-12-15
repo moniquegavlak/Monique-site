@@ -37,6 +37,7 @@ const ParallaxCard: React.FC<{
           src={item.cover}
           alt={item.title}
           loading="lazy"
+          referrerPolicy="no-referrer"
           className="w-full h-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
         />
       </motion.div>
@@ -165,7 +166,8 @@ export default function Portfolio() {
               </div>
               <button
                 onClick={closeProject}
-                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-terracotta/10 transition-colors text-text-main"
+                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-terracotta/10 transition-colors text-text-main cursor-pointer"
+                aria-label="Fechar projeto"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -184,21 +186,17 @@ export default function Portfolio() {
 
               <div className="flex flex-col w-full md:px-0 max-w-6xl mx-auto gap-0">
                 {selectedCase.images.map((image, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-10%" }}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
+                  <div
+                    key={`${selectedCase.id}-${idx}`}
                     className="w-full flex justify-center"
                   >
                     <img
                       src={image}
                       alt={`${selectedCase.title} - ${idx + 1}`}
-                      className="max-w-full w-full object-cover bg-bg-warm-2"
-                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="max-w-full w-full h-auto block object-cover bg-bg-warm-2"
                     />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>

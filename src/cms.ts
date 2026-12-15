@@ -6,15 +6,7 @@ export const investment = {
     title: "Pacotes Exclusivos",
     categories: [
       {
-        title: "Social Media",
-        subtitle: "Pacotes exclusivos de gestão",
-        packages: [
-          { name: "Essential", description: "Para marcas que precisam de constância.", features: ["Estratégia Social Media", "4 posts", "Design & Copy", "Foto de Perfil", "Agendamento de posts"] },
-          { name: "Signature", bestSeller: true, description: "Crescimento e posicionamento.", features: ["Estratégia Social Media", "8 posts", "Design & Copy", "Foto de Perfil", "Agendamento de posts"] },
-          { name: "Elite", description: "Full-service exclusivo.", features: ["Estratégia Social Media", "14 posts", "2 edições de Reels", "5 Fotos de Estúdio com IA Hiper-Realista", "Design & Copy", "Foto de Perfil", "Agendamento de posts"] }
-        ]
-      },
-      {
+        id: "investment-identidade-visual",
         title: "Identidade Visual",
         subtitle: "Construa uma marca inesquecível",
         packages: [
@@ -24,6 +16,17 @@ export const investment = {
         ]
       },
       {
+        id: "investment-social-media",
+        title: "Social Media",
+        subtitle: "Pacotes exclusivos de gestão",
+        packages: [
+          { name: "Essential", description: "Para marcas que precisam de constância.", features: ["Estratégia Social Media", "4 posts", "Design & Copy", "Foto de Perfil", "Agendamento de posts"] },
+          { name: "Signature", bestSeller: true, description: "Crescimento e posicionamento.", features: ["Estratégia Social Media", "8 posts", "Design & Copy", "Foto de Perfil", "Agendamento de posts"] },
+          { name: "Elite", description: "Full-service exclusivo.", features: ["Estratégia Social Media", "14 posts", "2 Reels ou Carrosséis", "5 Fotos de Estúdio com IA Hiper-Realista", "Design & Copy", "Foto de Perfil", "Agendamento de posts"] }
+        ]
+      },
+      {
+        id: "investment-ilustracao",
         title: "Ilustração Vetorial",
         subtitle: "Arte & Exclusividade",
         packages: [
@@ -33,6 +36,7 @@ export const investment = {
         ]
       },
       {
+        id: "investment-estudio-ia",
         title: "Estúdio Fotográfico de IA",
         subtitle: "Produção Fotográfica Virtual Hiper-Realista",
         packages: [
@@ -48,15 +52,7 @@ export const investment = {
     title: "Exclusive Packages",
     categories: [
       {
-        title: "Social Media",
-        subtitle: "Exclusive management packages",
-        packages: [
-          { name: "Essential", description: "For brands that need consistency.", features: ["Social Media Strategy", "4 posts", "Design & Copy", "Profile Picture", "Post Scheduling"] },
-          { name: "Signature", bestSeller: true, description: "Growth and positioning.", features: ["Social Media Strategy", "8 posts", "Design & Copy", "Profile Picture", "Post Scheduling"] },
-          { name: "Elite", description: "Exclusive full-service.", features: ["Social Media Strategy", "14 posts", "2 Reels edits", "5 Hyper-Realistic AI Studio Photos", "Design & Copy", "Profile Picture", "Post Scheduling"] }
-        ]
-      },
-      {
+        id: "investment-identidade-visual",
         title: "Visual Identity",
         subtitle: "Build an unforgettable brand",
         packages: [
@@ -66,6 +62,17 @@ export const investment = {
         ]
       },
       {
+        id: "investment-social-media",
+        title: "Social Media",
+        subtitle: "Exclusive management packages",
+        packages: [
+          { name: "Essential", description: "For brands that need consistency.", features: ["Social Media Strategy", "4 posts", "Design & Copy", "Profile Picture", "Post Scheduling"] },
+          { name: "Signature", bestSeller: true, description: "Growth and positioning.", features: ["Social Media Strategy", "8 posts", "Design & Copy", "Profile Picture", "Post Scheduling"] },
+          { name: "Elite", description: "Exclusive full-service.", features: ["Social Media Strategy", "14 posts", "2 Reels or Carousels", "5 Hyper-Realistic AI Studio Photos", "Design & Copy", "Profile Picture", "Post Scheduling"] }
+        ]
+      },
+      {
+        id: "investment-ilustracao",
         title: "Vector Illustration",
         subtitle: "Art & Exclusivity",
         packages: [
@@ -75,6 +82,7 @@ export const investment = {
         ]
       },
       {
+        id: "investment-estudio-ia",
         title: "AI Photography Studio",
         subtitle: "Hyper-Realistic Virtual Photographic Production",
         packages: [
@@ -90,15 +98,7 @@ export const investment = {
     title: "Paquetes Exclusivos",
     categories: [
       {
-        title: "Social Media",
-        subtitle: "Paquetes exclusivos de gestión",
-        packages: [
-          { name: "Essential", description: "Para marcas que necesitan constancia.", features: ["Estrategia de Social Media", "4 publicaciones", "Diseño & Copy", "Foto de Perfil", "Programación de publicaciones"] },
-          { name: "Signature", bestSeller: true, description: "Crecimiento y posicionamiento.", features: ["Estrategia de Social Media", "8 publicaciones", "Diseño & Copy", "Foto de Perfil", "Programación de publicaciones"] },
-          { name: "Elite", description: "Servicio integral exclusivo.", features: ["Estrategia de Social Media", "14 publicaciones", "2 ediciones de Reels", "5 Fotos de Estudio con IA Hiper-Realista", "Diseño & Copy", "Foto de Perfil", "Programación de publicaciones"] }
-        ]
-      },
-      {
+        id: "investment-identidade-visual",
         title: "Identidad Visual",
         subtitle: "Construye una marca inolvidable",
         packages: [
@@ -108,6 +108,17 @@ export const investment = {
         ]
       },
       {
+        id: "investment-social-media",
+        title: "Social Media",
+        subtitle: "Paquetes exclusivos de gestión",
+        packages: [
+          { name: "Essential", description: "Para marcas que necesitan constancia.", features: ["Estrategia de Social Media", "4 publicaciones", "Diseño & Copy", "Foto de Perfil", "Programación de publicaciones"] },
+          { name: "Signature", bestSeller: true, description: "Crecimiento y posicionamiento.", features: ["Estrategia de Social Media", "8 publicaciones", "Diseño & Copy", "Foto de Perfil", "Programación de publicaciones"] },
+          { name: "Elite", description: "Servicio integral exclusivo.", features: ["Estrategia de Social Media", "14 publicaciones", "2 Reels o Carruseles", "5 Fotos de Estudio con IA Hiper-Realista", "Diseño & Copy", "Foto de Perfil", "Programación de publicaciones"] }
+        ]
+      },
+      {
+        id: "investment-ilustracao",
         title: "Ilustración Vectorial",
         subtitle: "Arte & Exclusividad",
         packages: [
@@ -117,6 +128,7 @@ export const investment = {
         ]
       },
       {
+        id: "investment-estudio-ia",
         title: "Estudio Fotográfico de IA",
         subtitle: "Producción Fotográfica Virtual Hiper-Realista",
         packages: [
@@ -354,9 +366,10 @@ export const content = {
       title: "Monique Gavlak",
       description: "Especialista em criar atmosferas visuais que comunicam valor, exclusividade e excelência. Meu objetivo é transformar a essência da sua marca em um design que não apenas atrai, mas fascina clientes premium.",
       stats: [
-        { value: 5, label: "anos de experiência", symbol: "+" },
-        { value: 100, label: "marcas transformadas", symbol: "+" },
+        { value: 5, label: "anos de experiência", symbol: "", prefix: "+" },
+        { value: 100, label: "marcas transformadas", symbol: "", prefix: "+" },
         { value: 22, label: "Países", symbol: "", prefix: "+" },
+        { value: 3, label: "Idiomas: PT-BR, EN e ES", symbol: "" },
       ]
     },
     specialties: {
@@ -383,19 +396,23 @@ export const content = {
       items: [
         {
           title: "Identidade Visual",
-          description: "Criação de logotipos, paletas de cores, tipografia e diretrizes de marca completas que expressam sofisticação."
+          description: "Criação de logotipos, paletas de cores, tipografia e diretrizes de marca completas que expressam sofisticação.",
+          targetId: "investment-identidade-visual"
         },
         {
           title: "Social Media Design",
-          description: "Templates, grids e direção de arte para mídias sociais que posicionam sua marca como líder e referência."
+          description: "Templates, grids e direção de arte para mídias sociais que posicionam sua marca como líder e referência.",
+          targetId: "investment-social-media"
         },
         {
-          title: "Posicionamento Estratégico",
-          description: "Consultoria para alinhar sua comunicação visual ao público de alto padrão que você deseja atingir."
+          title: "Estúdio Fotográfico IA",
+          description: "Produção fotográfica virtual hiper-realista, manipulação criativa e fotografia de produto com iluminação de estúdio editorial e entrega em 2K.",
+          targetId: "investment-estudio-ia"
         },
         {
-          title: "Ilustração & Estúdio Fotográfico IA",
-          description: "Ilustração Vetorial, Produção Fotográfica Virtual Hiper-Realista e Fotografia de Produto com IA para elevar seus produtos ao padrão editorial."
+          title: "Ilustração",
+          description: "Criação de estampas exclusivas e patterns de superfície, mascotes e personagens autorais, ícones exclusivos e ilustrações editoriais em vetor.",
+          targetId: "investment-ilustracao"
         }
       ]
     },
@@ -488,9 +505,10 @@ export const content = {
       title: "Monique Gavlak",
       description: "Specialized in creating visual atmospheres that communicate value, exclusivity, and excellence. My goal is to transform your brand's essence into a design that not only attracts but fascinates premium clients.",
       stats: [
-        { value: 5, label: "years of experience", symbol: "+" },
-        { value: 100, label: "brands transformed", symbol: "+" },
+        { value: 5, label: "years of experience", symbol: "", prefix: "+" },
+        { value: 100, label: "brands transformed", symbol: "", prefix: "+" },
         { value: 22, label: "Countries", symbol: "", prefix: "+" },
+        { value: 3, label: "Languages: PT-BR, EN & ES", symbol: "" },
       ]
     },
     specialties: {
@@ -517,19 +535,23 @@ export const content = {
       items: [
         {
           title: "Visual Identity",
-          description: "Creation of logos, color palettes, typography, and comprehensive brand guidelines that express sophistication."
+          description: "Creation of logos, color palettes, typography, and comprehensive brand guidelines that express sophistication.",
+          targetId: "investment-identidade-visual"
         },
         {
           title: "Social Media Design",
-          description: "Templates, grids, and art direction for social media that position your brand as a leader and reference."
+          description: "Templates, grids, and art direction for social media that position your brand as a leader and reference.",
+          targetId: "investment-social-media"
         },
         {
-          title: "Strategic Positioning",
-          description: "Consulting to align your visual communication with the high-end audience you wish to target."
+          title: "AI Photography Studio",
+          description: "Hyper-realistic virtual photographic production, creative manipulation, and editorial studio-grade AI product photography in 2K.",
+          targetId: "investment-estudio-ia"
         },
         {
-          title: "Illustration & AI Photo Studio",
-          description: "Vector Illustration, Hyper-Realistic Virtual Photographic Production, and AI Product Photography to elevate your brand imagery."
+          title: "Illustration",
+          description: "Creation of bespoke surface patterns and prints, custom mascots and characters, exclusive icons, and vector editorial illustrations.",
+          targetId: "investment-ilustracao"
         }
       ]
     },
@@ -622,9 +644,10 @@ export const content = {
       title: "Monique Gavlak",
       description: "Especialista en crear atmósferas visuales que comunican valor, exclusividad y excelencia. Mi objetivo es transformar la esencia de su marca en un diseño que no solo atrae, sino que fascina a clientes premium.",
       stats: [
-        { value: 5, label: "años de experiencia", symbol: "+" },
-        { value: 100, label: "marcas transformadas", symbol: "+" },
+        { value: 5, label: "años de experiencia", symbol: "", prefix: "+" },
+        { value: 100, label: "marcas transformadas", symbol: "", prefix: "+" },
         { value: 22, label: "Países", symbol: "", prefix: "+" },
+        { value: 3, label: "Idiomas: PT-BR, EN y ES", symbol: "" },
       ]
     },
     specialties: {
@@ -651,19 +674,23 @@ export const content = {
       items: [
         {
           title: "Identidad Visual",
-          description: "Creación de logotipos, paletas de colores, tipografía y directrices completas de marca que expresan sofisticación."
+          description: "Creación de logotipos, paletas de colores, tipografía y directrices completas de marca que expresan sofisticación.",
+          targetId: "investment-identidade-visual"
         },
         {
           title: "Diseño para Redes Sociales",
-          description: "Plantillas, cuadrículas y dirección de arte para redes sociales que posicionan a su marca como referente y líder."
+          description: "Plantillas, cuadrículas y dirección de arte para redes sociales que posicionan a su marca como referente y líder.",
+          targetId: "investment-social-media"
         },
         {
-          title: "Posicionamiento Estratégico",
-          description: "Consultoría para alinear su comunicación visual con la audiencia de alto estándar que desea alcanzar."
+          title: "Estudio Fotográfico IA",
+          description: "Producción fotográfica virtual hiperrealista, manipulación creativa y fotografía de producto con estética de estudio editorial y entrega en 2K.",
+          targetId: "investment-estudio-ia"
         },
         {
-          title: "Ilustración & Estudio Fotográfico IA",
-          description: "Ilustración Vectorial, Producción Fotográfica Virtual Hiper-Realista y Fotografía de Producto con IA para elevar sus productos al nivel editorial."
+          title: "Ilustración",
+          description: "Creación de estampados exclusivos y patterns de superficie, mascotas y personajes de autor, iconos exclusivos e ilustraciones editoriales en vector.",
+          targetId: "investment-ilustracao"
         }
       ]
     },

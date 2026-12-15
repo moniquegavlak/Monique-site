@@ -1,11 +1,18 @@
 import { motion } from 'motion/react';
 import { useLanguage } from '../i18n';
 import { investment } from '../cms';
-import { Check } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function Investment() {
   const { lang } = useLanguage();
   const data = investment[lang];
+
+  const portfolioLabel = lang === 'pt'
+    ? 'Ver Portfólio'
+    : lang === 'es'
+    ? 'Ver Portafolio'
+    : 'View Portfolio';
 
   return (
     <section id="investment" className="py-24 md:py-32 px-6 md:px-12 z-10 relative bg-bg-body text-text-main border-b border-terracotta/10">
@@ -32,15 +39,25 @@ export default function Investment() {
 
         <div className="space-y-32">
           {data.categories.map((category, catIdx) => (
-            <div key={catIdx}>
+            <div key={catIdx} id={category.id} className="scroll-mt-28">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-12 text-center md:text-left"
+                className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 text-center md:text-left"
               >
-                <h3 className="text-3xl md:text-5xl font-serif text-text-main mb-2">{category.title}</h3>
-                <p className="text-sm md:text-base text-text-muted italic font-serif">{category.subtitle}</p>
+                <div>
+                  <h3 className="text-3xl md:text-5xl font-serif text-text-main mb-2">{category.title}</h3>
+                  <p className="text-sm md:text-base text-text-muted italic font-serif">{category.subtitle}</p>
+                </div>
+
+                <Link
+                  to="/gallery"
+                  className="group/port inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-terracotta/40 text-terracotta hover:bg-terracotta hover:text-white hover:border-terracotta transition-all duration-300 text-[10px] uppercase tracking-[0.2em] font-bold whitespace-nowrap shrink-0 self-center md:self-auto"
+                >
+                  <span>{portfolioLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/port:translate-x-1" />
+                </Link>
               </motion.div>
               
               <div className="grid md:grid-cols-3 gap-8">
@@ -54,7 +71,7 @@ export default function Investment() {
                     className={`relative p-8 md:p-10 border transition-all duration-300 flex flex-col h-full bg-bg-warm-1 hover:shadow-xl hover:-translate-y-1 ${
                       pkg.bestSeller 
                         ? 'border-terracotta shadow-lg shadow-terracotta/5' 
-                        : 'border-terracotta/10 hover:border-terracotta/30'
+                        : 'border-terracotta/15 hover:border-terracotta/40'
                     }`}
                   >
                     {pkg.bestSeller && (

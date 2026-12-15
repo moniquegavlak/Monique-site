@@ -14,7 +14,7 @@ export default function MarqueeSection() {
                 <span className="text-sm md:text-base font-serif italic text-text-main font-light px-8 opacity-80">
                   {item}
                 </span>
-                <span className="text-olive dark:text-text-muted opacity-80 text-sm md:text-base font-serif">✦</span>
+                <span className="text-terracotta/60 dark:text-text-muted opacity-80 text-sm md:text-base font-serif">✦</span>
               </div>
             ))}
           </div>

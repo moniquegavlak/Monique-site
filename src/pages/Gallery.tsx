@@ -1,13 +1,25 @@
-import React, { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../i18n';
 import { caseStudies } from '../cms';
 import { ChevronLeft, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+function shuffleProjects<T>(array: T[]): T[] {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export default function Gallery() {
   const { lang, t } = useLanguage();
   const [selectedCase, setSelectedCase] = useState<typeof caseStudies[0] | null>(null);
+
+  // Randomize project order every time the user enters the gallery
+  const shuffledProjects = useMemo(() => shuffleProjects(caseStudies), []);
 
   const openProject = (project: typeof caseStudies[0]) => {
     setSelectedCase(project);
@@ -31,18 +43,19 @@ export default function Gallery() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {caseStudies.map((item, idx) => (
+        {shuffledProjects.map((item, idx) => (
           <motion.div 
             key={item.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1, duration: 0.6 }}
-            className="group cursor-pointer relative aspect-square overflow-hidden bg-bg-warm-1"
+            transition={{ delay: idx * 0.08, duration: 0.6 }}
+            className="group cursor-pointer relative aspect-square overflow-hidden bg-bg-warm-1 border border-terracotta/10"
             onClick={() => openProject(item)}
           >
             <img 
               src={item.cover} 
               alt={item.title} 
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 text-white">
@@ -68,7 +81,8 @@ export default function Gallery() {
               </div>
               <button 
                 onClick={closeProject} 
-                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-terracotta/10 transition-colors text-text-main"
+                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-terracotta/10 transition-colors text-text-main cursor-pointer"
+                aria-label="Fechar projeto"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -83,21 +97,17 @@ export default function Gallery() {
 
               <div className="flex flex-col w-full md:px-0 max-w-6xl mx-auto gap-0">
                 {selectedCase.images.map((image, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-10%" }}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
+                  <div
+                    key={`${selectedCase.id}-${idx}`}
                     className="w-full flex justify-center"
                   >
                     <img 
                       src={image} 
                       alt={`${selectedCase.title} - ${idx + 1}`}
-                      className="max-w-full w-full object-cover bg-bg-warm-2"
-                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="max-w-full w-full h-auto block object-cover bg-bg-warm-2"
                     />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>

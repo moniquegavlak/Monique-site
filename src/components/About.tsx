@@ -73,18 +73,18 @@ export default function About() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5, staggerChildren: 0.2 }}
-            className="grid grid-cols-2 md:grid-cols-3 gap-8 py-8 border-t border-text-muted/20"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-8 border-t border-text-muted/20"
           >
             {t.about.stats.map((stat, idx) => (
               <div key={idx} className="flex flex-col items-center md:items-start">
-                <p className="font-serif text-5xl md:text-6xl lg:text-7xl mb-2 tracking-tighter text-text-main flex items-baseline justify-center md:justify-start">
+                <p className="font-serif text-4xl md:text-5xl xl:text-6xl mb-2 tracking-tighter text-text-main flex items-baseline justify-center md:justify-start">
                   {'prefix' in stat && (stat as any).prefix && (
-                    <span className="text-terracotta text-4xl md:text-5xl lg:text-5xl mr-0.5">{(stat as any).prefix}</span>
+                    <span className="text-terracotta text-3xl md:text-4xl mr-0.5">{(stat as any).prefix}</span>
                   )}
                   <AnimatedCounter value={stat.value as number} />
-                  {stat.symbol && <span className="text-terracotta text-4xl md:text-5xl lg:text-5xl ml-1">{stat.symbol}</span>}
+                  {stat.symbol && <span className="text-terracotta text-3xl md:text-4xl ml-1">{stat.symbol}</span>}
                 </p>
-                <p className="text-[12px] uppercase tracking-[0.2em] text-text-muted font-bold font-sans text-center md:text-left">{stat.label}</p>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-text-muted font-bold font-sans text-center md:text-left leading-snug">{stat.label}</p>
               </div>
             ))}
           </motion.div>
